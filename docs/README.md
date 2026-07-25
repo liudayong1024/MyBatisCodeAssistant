@@ -31,3 +31,4 @@ database documentation export, and more.
 - 📖 QQ 群1：476672294
 - 📖 QQ 群2：872237547
 - 📖 LINE：singmoonshell
+- 📡 需要永久许可的可联系wechat:singmoonshell
