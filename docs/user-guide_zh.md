@@ -39,6 +39,7 @@
 - [21. 设置页详解](#21-设置页详解)
 - [22. 自定义代码模板](#22-自定义代码模板)
 - [23. 常见问题 FAQ](#23-常见问题-faq)
+- [24. MCP 智能体集成](#24-mcp-智能体集成)
 
 ---
 
@@ -427,7 +428,29 @@ IDE 正在建索引,等待右下角索引进度完成后重试即可。
 
 ---
 
-*文档对应插件版本 1.0.0;截图位于 `docs/images/guide/` 目录,待补充时参见 `docs/images/guide/README.md` 的截图清单。*
+## 24. MCP 智能体集成
+
+在支持的 IntelliJ IDEA 2026.1 版本中，MyBatisCodeAssistant 会向 IDE 内置 MCP Server 注册工具，
+已连接的 Codex、Claude 等智能体无需操作生成弹窗即可调用插件能力。
+
+1. 打开 `Settings → Tools → MCP Server`，启用 MCP Server；
+2. 在 **Exposed Tools** 中启用希望交给外部智能体调用的 MyBatisCodeAssistant 工具；
+3. 使用 **Auto-Configure** 自动配置客户端（或复制手动配置），然后重启外部智能体。
+
+可用工具为 `mybatis_ping`、`preview_dynamic_sql`、`list_tables`、`get_table_schema` 和
+`generate_mybatis`。前四个工具只读。`generate_mybatis` 复用当前打开项目已保存的生成配置、模板组、
+已选模板、合并策略和订阅状态。
+
+生成时，先以一个或多个 `tableNames` 调用 `generate_mybatis`，保持默认 `confirm=false`；它只返回预检结果，
+不会写入文件。确认目标表和已保存的输出配置无误后，再以 `confirm=true` 调用。传一张表即单表生成；传多张表即
+批量生成（每次最多 20 张）。同名表有歧义时，必须补充 `schema` 和/或 `dataSource`。
+
+> 代码生成是订阅功能。MCP 生成不会执行 SQL，但会依照已保存的智能合并设置创建、合并或覆盖生成文件。为保证安全，
+> 所有已配置的生成目录必须解析到当前打开项目内；请先在 IDE 中配置输出目录，再调用该工具。
+
+---
+
+*文档对应插件版本 1.0.5;截图位于 `docs/images/guide/` 目录,待补充时参见 `docs/images/guide/README.md` 的截图清单。*
 
 - 📖 QQ 群1：476672294
 - 📖 QQ 群2：872237547

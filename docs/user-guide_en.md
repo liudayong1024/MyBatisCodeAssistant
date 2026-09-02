@@ -39,6 +39,7 @@
 - [21. Settings Reference](#21-settings-reference)
 - [22. Custom Code Templates](#22-custom-code-templates)
 - [23. FAQ](#23-faq)
+- [24. MCP Agent Integration](#24-mcp-agent-integration)
 
 ---
 
@@ -456,7 +457,34 @@ free trial available.
 
 ---
 
-*This guide matches plugin version 1.0.0. Screenshots live in `docs/images/guide/`; see
+## 24. MCP Agent Integration
+
+On supported IntelliJ IDEA 2026.1 builds, MyBatisCodeAssistant adds tools to the IDE's built-in MCP
+Server so that connected clients such as Codex or Claude can use the plugin without operating its dialogs.
+
+1. Open `Settings → Tools → MCP Server` and enable the MCP Server;
+2. Under **Exposed Tools**, enable the MyBatisCodeAssistant tools that you want the client to use;
+3. Use **Auto-Configure** (or copy a manual client configuration), then restart the external client.
+
+The available tools are `mybatis_ping`, `preview_dynamic_sql`, `list_tables`, `get_table_schema`, and
+`generate_mybatis`. The first four are read-only. `generate_mybatis` uses the generator configuration,
+template group, selected templates, merge settings, and subscription state already saved in the opened
+project.
+
+For generation, first call `generate_mybatis` with one or more `tableNames` and the default
+`confirm=false`. It returns a no-write preview. Verify the selected tables and saved output settings, then
+call it again with `confirm=true` to generate. One table name performs single-table generation; multiple
+names perform batch generation (up to 20 tables per call). Ambiguous table names require `schema` and/or
+`dataSource`.
+
+> Generation is a paid feature. MCP generation never executes SQL, but it can create, merge, or overwrite
+> generated files according to your saved merge settings. For safety, all configured generation directories
+> must resolve inside the currently opened project; configure output directories in the IDE before calling
+> the tool.
+
+---
+
+*This guide matches plugin version 1.0.5. Screenshots live in `docs/images/guide/`; see
 `docs/images/guide/README.md` for the capture checklist.*
 
 - 📖 QQ group1：476672294
