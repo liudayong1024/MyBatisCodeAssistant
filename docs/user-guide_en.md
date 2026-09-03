@@ -38,8 +38,8 @@
 - [20. Other Utilities](#20-other-utilities)
 - [21. Settings Reference](#21-settings-reference)
 - [22. Custom Code Templates](#22-custom-code-templates)
-- [23. FAQ](#23-faq)
-- [24. MCP Agent Integration](#24-mcp-agent-integration)
+- [23. MCP Agent Integration](#23-mcp-agent-integration)
+- [24. FAQ](#24-faq)
 
 ---
 
@@ -431,33 +431,7 @@ an SQL file.
 
 ---
 
-## 23. FAQ
-
-**Q: Will re-generating overwrite my business code?**
-No. With "auto merge" on (the default), hand-written code is only ever added to — see section 6.
-Only with auto merge off does generation overwrite the whole file.
-
-**Q: Generation fails with "IndexNotReadyException"?**
-The IDE is still indexing — wait for the progress bar to finish and retry.
-
-**Q: The IDE reports SQL errors (e.g. Dataflow interpretation error) in my mapper XML?**
-That is a false positive of the IDE's built-in SQL inspection on dynamic SQL — harmless. You can disable
-`Settings → Editor → Inspections → SQL → Constant expression`.
-
-**Q: MyBatis Log captures nothing?**
-Make sure MyBatis logging is at DEBUG level (you can see `Preparing:` lines in the console). For garbled
-Chinese characters, switch the encoding in the Log settings.
-
-**Q: How do I stop the plugin from updating one generated XML statement?**
-Delete the `<!--@mbg.generated-->` comment above it — the statement is yours from then on.
-
-**Q: Where do I manage my subscription?**
-`Settings → Plugins → MyBatisCodeAssistant → Manage Subscription` — handled by JetBrains Marketplace,
-free trial available.
-
----
-
-## 24. MCP Agent Integration
+## 23. MCP Agent Integration
 
 On supported IntelliJ IDEA 2026.1 builds, MyBatisCodeAssistant adds tools to the IDE's built-in MCP
 Server so that connected clients such as Codex or Claude can use the plugin without operating its dialogs.
@@ -481,6 +455,32 @@ names perform batch generation (up to 20 tables per call). Ambiguous table names
 > generated files according to your saved merge settings. For safety, all configured generation directories
 > must resolve inside the currently opened project; configure output directories in the IDE before calling
 > the tool.
+
+---
+
+## 24. FAQ
+
+**Q: Will re-generating overwrite my business code?**
+No. With "auto merge" on (the default), hand-written code is only ever added to — see section 6.
+Only with auto merge off does generation overwrite the whole file.
+
+**Q: Generation fails with "IndexNotReadyException"?**
+The IDE is still indexing — wait for the progress bar to finish and retry.
+
+**Q: The IDE reports SQL errors (e.g. Dataflow interpretation error) in my mapper XML?**
+That is a false positive of the IDE's built-in SQL inspection on dynamic SQL — harmless. You can disable
+`Settings → Editor → Inspections → SQL → Constant expression`.
+
+**Q: MyBatis Log captures nothing?**
+Make sure MyBatis logging is at DEBUG level (you can see `Preparing:` lines in the console). For garbled
+Chinese characters, switch the encoding in the Log settings.
+
+**Q: How do I stop the plugin from updating one generated XML statement?**
+Delete the `<!--@mbg.generated-->` comment above it — the statement is yours from then on.
+
+**Q: Where do I manage my subscription?**
+`Settings → Plugins → MyBatisCodeAssistant → Manage Subscription` — handled by JetBrains Marketplace,
+free trial available.
 
 ---
 

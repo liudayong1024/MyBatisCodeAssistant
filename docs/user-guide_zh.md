@@ -38,8 +38,9 @@
 - [20. 其他实用工具](#20-其他实用工具)
 - [21. 设置页详解](#21-设置页详解)
 - [22. 自定义代码模板](#22-自定义代码模板)
-- [23. 常见问题 FAQ](#23-常见问题-faq)
-- [24. MCP 智能体集成](#24-mcp-智能体集成)
+- [23. MCP 智能体集成](#23-mcp-智能体集成)
+- [24. 常见问题 FAQ](#24-常见问题-faq)
+
 
 ---
 
@@ -405,30 +406,7 @@ insertSelective / insertBatch           → 选择性插入 / 批量插入
 ![模板编辑](images/guide/template-editor-1.png)
 
 ---
-
-## 23. 常见问题 FAQ
-
-**Q:重新生成会覆盖我写的业务代码吗?**
-不会。开启"自动合并"(默认开启)后,你的手写代码只增不删;详见第 6 节。只有关闭自动合并时才是整文件覆盖。
-
-**Q:生成时报 "IndexNotReadyException" 或提示索引未就绪?**
-IDE 正在建索引,等待右下角索引进度完成后重试即可。
-
-**Q:XML 里的 SQL 有平台报错(如 Dataflow interpretation error)?**
-这是 IDE 自带 SQL 检查器对动态 SQL 的误报,不影响功能;可在 `Settings → Editor → Inspections → SQL → Constant expression` 关闭该检查。
-
-**Q:MyBatis Log 监听不到日志?**
-确认应用的 MyBatis 日志级别为 DEBUG(能在控制台看到 `Preparing:` 行);中文乱码时在 Log 设置里切换编码。
-
-**Q:如何让某条生成的 XML 语句不再被插件更新?**
-删除该语句上方的 `<!--@mbg.generated-->` 注释即视为你接管。
-
-**Q:订阅在哪里管理?**
-`Settings → Plugins → MyBatisCodeAssistant → Manage Subscription`,由 JetBrains 官方托管,支持试用。
-
----
-
-## 24. MCP 智能体集成
+## 23. MCP 智能体集成
 
 在支持的 IntelliJ IDEA 2026.1 版本中，MyBatisCodeAssistant 会向 IDE 内置 MCP Server 注册工具，
 已连接的 Codex、Claude 等智能体无需操作生成弹窗即可调用插件能力。
@@ -447,6 +425,28 @@ IDE 正在建索引,等待右下角索引进度完成后重试即可。
 
 > 代码生成是订阅功能。MCP 生成不会执行 SQL，但会依照已保存的智能合并设置创建、合并或覆盖生成文件。为保证安全，
 > 所有已配置的生成目录必须解析到当前打开项目内；请先在 IDE 中配置输出目录，再调用该工具。
+
+---
+
+## 24. 常见问题 FAQ
+
+**Q:重新生成会覆盖我写的业务代码吗?**
+不会。开启"自动合并"(默认开启)后,你的手写代码只增不删;详见第 6 节。只有关闭自动合并时才是整文件覆盖。
+
+**Q:生成时报 "IndexNotReadyException" 或提示索引未就绪?**
+IDE 正在建索引,等待右下角索引进度完成后重试即可。
+
+**Q:XML 里的 SQL 有平台报错(如 Dataflow interpretation error)?**
+这是 IDE 自带 SQL 检查器对动态 SQL 的误报,不影响功能;可在 `Settings → Editor → Inspections → SQL → Constant expression` 关闭该检查。
+
+**Q:MyBatis Log 监听不到日志?**
+确认应用的 MyBatis 日志级别为 DEBUG(能在控制台看到 `Preparing:` 行);中文乱码时在 Log 设置里切换编码。
+
+**Q:如何让某条生成的 XML 语句不再被插件更新?**
+删除该语句上方的 `<!--@mbg.generated-->` 注释即视为你接管。
+
+**Q:订阅在哪里管理?**
+`Settings → Plugins → MyBatisCodeAssistant → Manage Subscription`,由 JetBrains 官方托管,支持试用。
 
 ---
 
