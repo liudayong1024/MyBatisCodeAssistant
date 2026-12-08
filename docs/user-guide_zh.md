@@ -408,7 +408,7 @@ insertSelective / insertBatch           → 选择性插入 / 批量插入
 ---
 ## 23. MCP 智能体集成
 
-在支持的 IntelliJ IDEA 2026.1 版本中，MyBatisCodeAssistant 会向 IDE 内置 MCP Server 注册工具，
+在提供内置 MCP Server 的 IDE 版本中，MyBatisCodeAssistant 1.0.6 会向该服务注册工具，
 已连接的 Codex、Claude 等智能体无需操作生成弹窗即可调用插件能力。
 
 1. 打开 `Settings → Tools → MCP Server`，启用 MCP Server；

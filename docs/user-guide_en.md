@@ -433,7 +433,7 @@ an SQL file.
 
 ## 23. MCP Agent Integration
 
-On supported IntelliJ IDEA 2026.1 builds, MyBatisCodeAssistant adds tools to the IDE's built-in MCP
+On IDE versions with the built-in MCP Server, MyBatisCodeAssistant 1.0.6 adds tools to that
 Server so that connected clients such as Codex or Claude can use the plugin without operating its dialogs.
 
 1. Open `Settings → Tools → MCP Server` and enable the MCP Server;

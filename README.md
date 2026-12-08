@@ -41,6 +41,17 @@
 **Install**: `Settings → Plugins → Marketplace`, search for **MyBatisCodeAssistant**, click Install and
 restart the IDE.
 
+**IDE compatibility (1.0.6)**: IntelliJ IDEA 2025.1 (build `251`) and later, with no upper build limit
+(`until-build` removed). Both standard and obfuscated packages passed Plugin Verifier checks on
+2025.1.7.2, 2025.2.6.5, 2025.3.6.3, 2026.1.3, and 2026.2.6.
+
+**What's new in 1.0.6**: Compatibility fixes for the license dialog, MCP toolset, and Spring XML mapper
+discovery. The existing UI and interactions are unchanged.
+
+> These checks cover API compatibility and selected startup/runtime paths, not complete GUI, database,
+> or Spring workflows. Database and Spring features require the corresponding IDE components to be
+> available and enabled. Other patches and future IDE releases are not yet verified.
+
 ![Install](images/guide/install.png)
 
 **Subscription (Freemium)**:
@@ -445,8 +456,13 @@ free trial available.
 
 ## 24. MCP Agent Integration
 
-On supported IntelliJ IDEA 2026.1 builds, MyBatisCodeAssistant adds tools to the IDE's built-in MCP
+On IDE versions with the built-in MCP Server, MyBatisCodeAssistant 1.0.6 adds tools to that
 Server so that connected clients such as Codex or Claude can use the plugin without operating its dialogs.
+
+MCP integration was checked on the 2025.2, 2025.3, 2026.1, and 2026.2 patch versions listed in
+Section 1. IntelliJ IDEA 2025.1 does not provide the built-in MCP Server; the optional integration is
+skipped there without affecting the plugin's other features. Full external-client workflows have not
+been verified across all these versions.
 
 1. Open `Settings → Tools → MCP Server` and enable the MCP Server;
 2. Under **Exposed Tools**, enable the MyBatisCodeAssistant tools that you want the client to use;
@@ -470,5 +486,5 @@ names perform batch generation (up to 20 tables per call). Ambiguous table names
 
 ---
 
-*This guide matches plugin version 1.0.5. Screenshots live in `docs/images/guide/`; see
+*This guide matches plugin version 1.0.6. Screenshots live in `docs/images/guide/`; see
 `docs/images/guide/README.md` for the capture checklist.*
